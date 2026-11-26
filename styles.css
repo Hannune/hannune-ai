@@ -393,6 +393,92 @@ section,
     text-align: center;
 }
 
+/* Bookkeeping document pair follows the domestic document illustration. */
+#bookkeeping .section-background {
+    z-index: 0;
+}
+
+#bookkeeping > .container {
+    position: relative;
+    z-index: 1;
+}
+
+.bookkeeping-demo {
+    width: 100%;
+    max-width: 760px;
+    min-width: 0;
+    margin: var(--spacing-md) auto 0;
+    position: relative;
+    z-index: 1;
+}
+
+.bookkeeping-doc-pair {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+
+.bkdp-page {
+    fill: #fff;
+    stroke: rgba(51, 58, 47, 0.16);
+    stroke-width: 1;
+}
+
+.bkdp-title { fill: rgba(51, 58, 47, 0.42); }
+.bkdp-line { fill: rgba(51, 58, 47, 0.13); }
+.bkdp-cell { fill: rgba(51, 58, 47, 0.2); }
+.bkdp-strong { fill: rgba(51, 58, 47, 0.45); }
+.bkdp-head { fill: rgba(122, 130, 112, 0.14); }
+
+.bkdp-grid,
+.bkdp-rule {
+    fill: none;
+    stroke: rgba(51, 58, 47, 0.28);
+    stroke-width: 1;
+}
+
+.bkdp-num {
+    fill: rgba(51, 58, 47, 0.5);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.bkdp-tag {
+    fill: var(--color-dark);
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+.bkdp-link {
+    fill: none;
+    stroke: rgba(122, 130, 112, 0.5);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+}
+
+.bkdp-check {
+    fill: none;
+    stroke: var(--color-hover);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bkdp-review,
+.bkdp-flag {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1.5;
+}
+
+.bkdp-alert {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+}
+
 /* Section backgrounds — regular two-tone alternation, starting right below the trust band.
    .trust-band is a <div>, so section:nth-of-type counts only the 10 content sections.
    odd = white, even = light tint, repeating down the page. */
