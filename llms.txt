@@ -1,3 +1,22 @@
+# Hannune, Bookkeeping Document Extraction
+
+Hannune processes invoices, receipts and bank statements into
+ledger-ready rows, date, counterparty, amount, tax, account, mapped
+to the client's chart of accounts and delivered as a CSV that can be
+loaded into QuickBooks, Xero or Excel. Lines that need a human look are
+flagged rather than silently accepted: net plus tax not matching the
+stated total, a balance carried forward that does not match the
+previous closing balance, an ambiguous account assignment, and
+duplicate lines across documents. I have built cross-checks that
+reconcile line items against stated totals; a public demo is live at
+https://demo.hannune.ai/validation/. The extraction pipeline can be
+tried at https://demo.hannune.ai/extraction/. Free bookkeeping tools
+(bank statement parser, table total check, PDF utilities) are at
+https://www.hannune.tools/. A bank statement tool is at
+https://www.hannune.tools/tools/bank-statement. Once the pipeline is
+built for a firm it keeps running, the team does not need to open
+the tool.
+
 # Hannune
 
 > A Seoul-based AI engineer who builds AI agents that take over a

@@ -3,25 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hannune: AI Agents That Run Your Company's Repetitive Workflow</title>
-<meta name="description" content="Seoul-based AI engineer who builds AI agents that take over a company's repetitive workflow, including mixed Korean, Japanese, Chinese, and English documents and vendor data, and keeps running them afterwards if you would rather not. Pilot on your own data before you commit to anything bigger.">
+<title>Hannune: Invoice and Receipt Extraction for Bookkeeping, AI Agents</title>
+<meta name="description" content="Invoices, receipts and bank statements in. Ledger-ready rows out. Date, counterparty, amount, tax, account. Lines that need checking are flagged. Built around your chart of accounts. Seoul-based AI engineer running document extraction for bookkeepers and small businesses.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="googlebot" content="index, follow">
-<meta name="last-modified" content="2026-09-19">
+<meta name="last-modified" content="2026-11-26">
 <link rel="canonical" href="https://hannune.ai/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
-<meta property="og:title" content="Hannune: AI Agents That Run Your Company's Repetitive Workflow">
-<meta property="og:description" content="Seoul-based AI engineer who builds AI agents that take over a company's repetitive workflow, including mixed Korean, Japanese, Chinese, and English documents and vendor data, and keeps running them afterwards if you would rather not. Pilot on your own data before you commit to anything bigger.">
+<meta property="og:title" content="Hannune: Invoice and Receipt Extraction for Bookkeeping, AI Agents">
+<meta property="og:description" content="Invoices, receipts and bank statements in. Ledger-ready rows out. Date, counterparty, amount, tax, account. Lines that need checking are flagged. Built around your chart of accounts. Seoul-based AI engineer running document extraction for bookkeepers and small businesses.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hannune.ai/">
 <meta property="og:site_name" content="Hannune">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://hannune.ai/logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hannune: AI Agents That Run Your Company's Repetitive Workflow">
-<meta name="twitter:description" content="Seoul-based AI engineer who builds AI agents that take over a company's repetitive workflow, including mixed Korean, Japanese, Chinese, and English documents and vendor data, and keeps running them afterwards if you would rather not. Pilot on your own data before you commit to anything bigger.">
+<meta name="twitter:title" content="Hannune: Invoice and Receipt Extraction for Bookkeeping, AI Agents">
+<meta name="twitter:description" content="Invoices, receipts and bank statements in. Ledger-ready rows out. Date, counterparty, amount, tax, account. Lines that need checking are flagged. Built around your chart of accounts. Seoul-based AI engineer running document extraction for bookkeepers and small businesses.">
 <meta name="twitter:image" content="https://hannune.ai/logo.png">
 <link rel="stylesheet" href="styles.css">
 <style>
@@ -337,6 +337,109 @@
 .email-fallback a { color: inherit; text-decoration: underline; }
 .email-fallback a:hover { color: var(--color-dark); }
 
+/* ── Hero CTA row ──────────────────────────── */
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-dark);
+  border: 2px solid var(--color-dark);
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all var(--transition-smooth);
+  display: inline-block;
+}
+.btn-outline:hover {
+  background-color: var(--color-dark);
+  color: var(--color-light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(51, 58, 47, 0.2);
+}
+.hero-contact-link {
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-accent);
+  padding-bottom: 2px;
+  align-self: center;
+  transition: color var(--transition-fast);
+}
+.hero-contact-link:hover { color: var(--color-dark); }
+
+/* ── Bookkeeping section ───────────────────── */
+.bookkeeping-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.bookkeeping-card {
+  background: var(--color-light);
+  border-radius: 10px;
+  padding: 1.5rem;
+  border-top: 3px solid var(--color-dark);
+}
+.bookkeeping-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+}
+.bookkeeping-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.bookkeeping-list li {
+  font-size: 0.9rem;
+  color: var(--color-accent);
+  line-height: 1.6;
+  padding: 0.25rem 0;
+  padding-left: 1rem;
+  position: relative;
+}
+.bookkeeping-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--color-hover);
+  font-size: 0.8rem;
+}
+.bookkeeping-note {
+  margin-top: 1.75rem;
+  font-size: 0.9rem;
+  color: var(--color-accent);
+  line-height: 1.7;
+  max-width: 700px;
+}
+.bookkeeping-note a {
+  color: var(--color-dark);
+  text-decoration: underline;
+}
+.bookkeeping-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+@media (max-width: 768px) {
+  .bookkeeping-grid { grid-template-columns: 1fr; }
+  .hero-cta-row { flex-direction: column; align-items: center; }
+  .bookkeeping-links { flex-direction: column; }
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -366,6 +469,9 @@
     "https://2asy.ai"
   ],
   "knowsAbout": [
+    "Bookkeeping Document Automation",
+    "Invoice Data Extraction",
+    "Bank Statement Processing",
     "AI Agent Automation",
     "LangGraph Multi-Agent Pipelines",
     "Document Automation",
@@ -380,6 +486,12 @@
     "Neo4j"
   ],
   "makesOffer": [
+    {
+      "@type": "Offer",
+      "name": "Bookkeeping Document Extraction",
+      "description": "Invoices, receipts and bank statements processed into ledger-ready rows, date, counterparty, amount, tax, account, with line-level cross-checks flagging mismatches before they reach the books. Output is a CSV you can map into QuickBooks, Xero or Excel.",
+      "url": "https://hannune.ai/#bookkeeping"
+    },
     {
       "@type": "Offer",
       "name": "AI Agent Automation",
@@ -484,6 +596,7 @@
           Services <span class="nav-chevron">▾</span>
         </button>
         <ul class="nav-dropdown-menu" role="menu">
+          <li role="none"><a href="#bookkeeping" role="menuitem">Bookkeeping</a></li>
           <li role="none"><a href="#consulting" role="menuitem">AI Agent Automation</a></li>
           <li role="none"><a href="https://app.hannune.ai" role="menuitem" target="_blank" rel="noopener noreferrer">ER API (App)</a></li>
           <li role="none"><a href="/pre-marshalling/" role="menuitem">Container Yard Pre-Marshalling</a></li>
@@ -538,7 +651,12 @@
   <div class="container">
     <div class="hero-content">
       <h1 class="hero-title">Hannune</h1>
-      <p class="hero-subtitle">I build AI agents that take over the repetitive workflow your team still does by hand. Mixed-language documents, vendor data, translation, extraction, review. The formatting survives, and the numbers get checked.</p>
+      <p class="hero-subtitle">Invoices, receipts and bank statements in. Ledger-ready rows out, date, counterparty, amount, tax, account. The lines a person should check are flagged instead of silently guessed. Built around your chart of accounts and kept running.</p>
+      <div class="hero-cta-row">
+        <a href="https://demo.hannune.ai/extraction/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Try the ledger demo</a>
+        <a href="https://www.hannune.tools/" class="btn-outline" target="_blank" rel="noopener noreferrer">Free bookkeeping tools</a>
+        <a href="#contact" class="hero-contact-link">Get in touch</a>
+      </div>
     </div>
   </div>
   <div class="hero-background">
@@ -569,6 +687,52 @@
     </div>
   </div>
 </div>
+
+<!-- Bookkeeping -->
+<section id="bookkeeping" class="section section-offerings">
+  <div class="section-background">
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+  </div>
+  <div class="container">
+    <h2 class="section-title">Bookkeeping Documents, Done</h2>
+    <p class="section-intro">Send invoices, receipts and bank statements. Get back ledger-ready rows, date, counterparty, amount, tax, account, mapped to your chart of accounts. The lines worth a human look are flagged, not silently filed.</p>
+    <div class="bookkeeping-grid">
+      <div class="bookkeeping-card">
+        <h3 class="bookkeeping-card-title">What goes in</h3>
+        <ul class="bookkeeping-list">
+          <li>Invoices (PDF, scan or photo)</li>
+          <li>Receipts</li>
+          <li>Bank statements</li>
+        </ul>
+      </div>
+      <div class="bookkeeping-card">
+        <h3 class="bookkeeping-card-title">What comes out</h3>
+        <ul class="bookkeeping-list">
+          <li>Date, counterparty, amount, tax, account per line</li>
+          <li>A CSV you can map into QuickBooks, Xero or Excel</li>
+          <li>Built around your chart of accounts</li>
+        </ul>
+      </div>
+      <div class="bookkeeping-card">
+        <h3 class="bookkeeping-card-title">Lines flagged for review</h3>
+        <ul class="bookkeeping-list">
+          <li>Net + tax does not match the stated total</li>
+          <li>Balance carried forward does not match the previous closing</li>
+          <li>Account assignment is ambiguous</li>
+          <li>Duplicate line across two documents</li>
+        </ul>
+      </div>
+    </div>
+    <p class="bookkeeping-note">I have built cross-checks that reconcile line items against stated totals, <a href="https://demo.hannune.ai/validation/" target="_blank" rel="noopener noreferrer">see the validation demo</a>. Once the pipeline is built I keep running it, so your team does not need to touch the tool.</p>
+    <div class="bookkeeping-links">
+      <a href="https://demo.hannune.ai/extraction/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Try the ledger demo</a>
+      <a href="https://www.hannune.tools/" class="btn-outline" target="_blank" rel="noopener noreferrer">Free bookkeeping tools</a>
+      <a href="https://www.hannune.tools/tools/bank-statement" class="btn-outline" target="_blank" rel="noopener noreferrer">Bank statement tool</a>
+    </div>
+  </div>
+</section>
 
 <!-- Recent Work -->
 <section id="recent-work" class="section section-demos">
@@ -654,12 +818,12 @@
         <div class="demo-card-icon">
           <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
         </div>
-        <h4 class="decision-title"><a class="demo-title-link" href="https://demo.hannune.ai/extraction/" target="_blank" rel="noopener noreferrer">Document Extraction <span class="demo-arrow">↗</span></a></h4>
-        <p class="decision-description">Upload a PDF and get the fields back as structured JSON instead of retyping them.</p>
+        <h4 class="decision-title"><a class="demo-title-link" href="https://demo.hannune.ai/extraction/" target="_blank" rel="noopener noreferrer">Ledger Extraction Demo <span class="demo-arrow">↗</span></a></h4>
+        <p class="decision-description">Upload an invoice, receipt or bank statement and get the rows back as structured data, date, counterparty, amount, tax, account. Try it on your own document.</p>
         <div class="demo-card-tags">
           <span class="demo-tag">PDF Upload</span>
+          <span class="demo-tag">Ledger Rows</span>
           <span class="demo-tag">Structured Output</span>
-          <span class="demo-tag">JSON</span>
         </div>
       </div>
 
@@ -692,8 +856,8 @@
     </div>
 
     <div class="tools-promo-block">
-      <h3 class="tools-promo-title">Free document tools</h3>
-      <p class="tools-promo-desc">PDF convert, split, merge, compress, background removal, table total check. No signup needed for the basics.</p>
+      <h3 class="tools-promo-title">Free bookkeeping tools</h3>
+      <p class="tools-promo-desc">Bank statement parser, table total check, PDF convert, split and merge. No signup needed.</p>
       <a href="https://www.hannune.tools" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Open tools</a>
     </div>
   </div>
