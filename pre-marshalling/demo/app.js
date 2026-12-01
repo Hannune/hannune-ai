@@ -13,12 +13,12 @@ const PROBLEMS = [
 ];
 const I18N = {
   ko:{
-    title:'사전 사전정렬 결과 데모', problem:'문제', case_:'사례', method:'탐색 방식', speed:'속도',
+    title:'사전정렬 결과 데모', problem:'문제', case_:'사례', method:'탐색 방식', speed:'속도',
     container:'컨테이너 터미널 (8열 x 5단)', stockyard:'철강 적치장',
     astar:'학습된 가치망 A* 탐색', beam:'빔 탐색',
     play:'재생', pause:'정지', ok:'정상 위치', bad:'잘못 쌓임(아래에 더 먼저 나갈 블록이 있음)',
     step:'이동', of:'/', done:'완료: 모든 열이 출고 순서대로 정렬됨', fail:'이 사례는 해결하지 못함',
-    stack:'열', noteMissing:'이 문제의 결과 파일이 아직 없습니다. 준비 중입니다.',
+    stack:'열', noteMissing:'이 문제의 결과가 아직 없습니다.',
     noteLoad:'데이터를 불러오지 못했습니다.',
     fixed:'고정 평가 상태', random:'무작위 초기 상태',
     sumTitle:'요약', sumFixed:'고정 평가 상태', sumRandom:'무작위 초기 상태 해결', sumAvg:'해결 사례 평균 이동 수',
@@ -26,7 +26,7 @@ const I18N = {
     solved:'해결', unsolved:'미해결',
     aboutTitle:'무엇을 푸는 문제인가',
     p1:'블록을 열 사이로 한 개씩 옮겨, 먼저 나가야 하는 블록이 다른 블록 밑에 깔려 있지 않도록 미리 정리하는 문제입니다. 한 번에 한 열의 맨 위 블록 하나만 다른 열의 맨 위로 옮길 수 있고, 이동 수가 적을수록 좋습니다.',
-    p2:'학습된 모델이 상태의 좋고 나쁨을 평가하고, 그 평가를 따라 이동 순서를 탐색합니다. 같은 방식을 컨테이너 터미널과 철강 적치장 두 문제에 적용했습니다.',
+    p2:'학습된 모델이 각 상태에 점수를 매기면, 그 점수를 따라 이동 순서를 찾습니다. 컨테이너 터미널과 철강 적치장 두 문제에 모두 같은 방식을 씁니다.',
     p3:'결과 화면만 공개하며 코드는 공개하지 않습니다. 표시되는 숫자는 모두 결과 파일에서 읽은 값입니다.',
     pat:'관련 특허', pat1:'KR102325608B1 (역방향 학습 데이터 생성)', pat2:'KR102853422B1 (학습된 그래프 경로 탐색)',
     colorNote:'블록 안의 숫자는 출고 순서이며 작을수록 먼저 나갑니다.'
@@ -37,15 +37,15 @@ const I18N = {
     astar:'A* search with a learned value network', beam:'Beam search',
     play:'Play', pause:'Pause', ok:'Correct position', bad:'Misplaced (a block that leaves earlier is below it)',
     step:'Move', of:'/', done:'Done: every stack is ordered by retrieval order', fail:'This case was not solved',
-    stack:'Stack', noteMissing:'The result file for this problem is not available yet. In preparation.',
+    stack:'Stack', noteMissing:'No results yet for this problem.',
     noteLoad:'Failed to load data.',
     fixed:'Fixed evaluation state', random:'Random initial state',
     sumTitle:'Summary', sumFixed:'Fixed evaluation state', sumRandom:'Random initial states solved', sumAvg:'Average moves over solved cases',
     sumMoves:'Moves', sumNeeded:'Minimum relocations needed (initial)', sumGen:'Generated at', sumCkpt:'Checkpoint sha256',
     solved:'solved', unsolved:'unsolved',
-    aboutTitle:'What problem is solved',
+    aboutTitle:'What this solves',
     p1:'Blocks are moved one at a time between stacks so that blocks that must leave first are not buried under others. Only the top block of one stack can be moved onto the top of another stack, and fewer moves is better.',
-    p2:'A trained model scores how good a state is, and the move sequence is searched by following that score. The same method is applied to two problems: a container terminal and a steel stockyard.',
+    p2:'A trained model scores each state. Follow that score and the move sequence comes out. Works on container terminals and steel stockyards.',
     p3:'Only results are shown. The code is not published. Every number on this page is read from the result files.',
     pat:'Related patents', pat1:'KR102325608B1 (reverse training data generation)', pat2:'KR102853422B1 (learned graph path search)',
     colorNote:'The number in a block is its retrieval order; a smaller number leaves earlier.'

@@ -43,7 +43,7 @@
   .pm-bench th, .pm-bench td { padding: 0.7rem 0.85rem; border-bottom: 1px solid rgba(51,58,47,0.12); text-align: left; vertical-align: top; }
   .pm-bench th { background: rgba(51,58,47,0.04); font-weight: 600; }
   .pm-caption { font-size: 0.85rem; color: var(--color-accent); margin-top: -0.3rem; margin-bottom: 1.3rem; }
-  .pm-callout { background: rgba(51,58,47,0.04); border-left: 3px solid var(--color-dark); padding: 1rem 1.2rem; border-radius: 6px; margin-bottom: 1.4rem; }
+  .pm-callout { background: rgba(51,58,47,0.04); border-left: 3px solid var(--color-dark); padding: 1rem 1.2rem; border-radius: 6px; margin-top: 1.1rem; margin-bottom: 1.4rem; }
   #pm-demo-embed main { display: block; }
   .pm-patents { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.1rem; margin-top: 1rem; }
   .pm-patent { border: 1px solid rgba(51,58,47,0.15); border-radius: 12px; padding: 1.3rem 1.2rem; background: #fff; }
@@ -57,9 +57,8 @@
   .pm-photos figure { margin: 0; }
   .pm-photos img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; display: block; background: rgba(51,58,47,0.06); }
   .pm-photos figcaption { margin-top: 0.6rem; font-size: 0.9rem; line-height: 1.6; color: var(--color-accent); }
-  .pm-back { display: inline-block; margin-bottom: 2rem; font-size: 0.9rem; color: var(--color-accent); text-decoration: none; }
-  .pm-back:hover { color: var(--color-hover); }
 </style>
+<script defer src="https://www.hannune.tools/t.js"></script>
 <script defer src="/consent.js" data-ga-id="G-N1RSRJSC5X"></script>
 <!-- Structured data for this one page. No value appears here that is not
      also stated on the page itself. -->
@@ -72,7 +71,7 @@
   "url": "https://hannune.ai/pre-marshalling/",
   "provider": {
     "@type": "Organization",
-    "name": "Hannune Inc.",
+    "name": "Hannune",
     "url": "https://hannune.ai/",
     "email": "contact@hannune.ai"
   },
@@ -95,11 +94,21 @@
 </script>
 </head>
 <body>
+<div class="cursor-dot"></div>
+<div class="cursor-outline"></div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../images/logo-hannune09.png" alt="Hannune" class="logo-img">
+    </a>
+  </div>
+</nav>
 
 <main id="main-content" class="pm-page">
   <div class="container">
 
-    <a class="pm-back" href="/">← <img src="../images/logo-hannune09.png" alt="Hannune"></a>
+    <a href="../index.html" class="report-back-link">← Back to hannune.ai</a>
 
     <section class="pm-hero">
       <h1>Container Yard Pre-Marshalling Optimization</h1>
@@ -134,7 +143,7 @@
       <p>Container terminals and steel stockyards store goods in stacks, several tiers high. When the order they are stacked in does not match the order they will leave in, an item that leaves early ends up underneath one that leaves late.</p>
       <p>Getting to it means lifting the item on top and putting it somewhere else first. That move is a rehandle, and rehandles are pure cost: crane time spent moving something nobody asked for. Terminals already shift containers during quiet hours to avoid them, which is where the term housekeeping comes from.</p>
       <p>This program takes the current state of a bay and computes the move sequence that ends with every stack in retrieval order, using as few moves as it can find. It runs before retrieval starts, not during it.</p>
-      <p>The method is a re-implementation based on two granted patents held by the inventor, Taeho Kim, founder of Hannune Inc. A neural network scores how good a state is, and a search procedure follows that score to pick the move order.</p>
+      <p>The method is a re-implementation based on two granted patents held by the inventor, Taeho Kim, founder of Hannune. A neural network scores how good a state is, and a search procedure follows that score to pick the move order.</p>
     </section>
 
     <section class="pm-section">
@@ -236,7 +245,7 @@
 
 <footer class="footer">
   <div class="container">
-    <p>&copy; <span id="footer-year">2026</span> Hannune Inc. All rights reserved. Seoul, Republic of Korea.</p>
+    <p>&copy; <span id="footer-year">2026</span> Hannune. All rights reserved. Seoul, Republic of Korea.</p>
   </div>
 </footer>
 

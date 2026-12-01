@@ -1747,8 +1747,7 @@ section,
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(8, auto);
-    column-gap: 1.5rem;
-    row-gap: 0;
+    gap: 1.5rem;
     margin-top: 2rem;
 }
 .consulting-card {
