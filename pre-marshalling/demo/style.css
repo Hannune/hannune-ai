@@ -33,16 +33,14 @@
 #pm-demo-embed .about p{margin:0.4rem 0}
 #pm-demo-embed .small{font-size:0.75rem;opacity:.7;word-break:break-all}
 
-/* Style 6 surfaces for the standalone and embedded demo. */
-:root{--color-light:#EBEDDF;--color-dark:#333A2F;--color-accent:#7A8270;--color-hover:#5A6250;--color-white:#ffffff;--color-pop:#B84A00;--color-pop-hover:#9A3E00;--card-tint:#f5f6ef;--card-border:rgba(51,58,47,0.08);--card-shadow:0 30px 78px rgba(51,58,47,0.17),0 8px 24px rgba(51,58,47,0.09);--radius-scale:1;--radius-panel:calc(16px * var(--radius-scale));--radius-panel-mobile:calc(14px * var(--radius-scale));--radius-card:calc(14px * var(--radius-scale));--radius-input:calc(7px * var(--radius-scale))}
-body{background:var(--color-light);color:var(--color-dark)}
-#pm-demo-embed{box-sizing:border-box;max-width:1200px;width:calc(100% - 2rem);margin:24px auto;padding:clamp(1.5rem,4vw,3.5rem);background:var(--color-white);color:var(--color-dark);border:1px solid var(--card-border);border-radius:var(--radius-panel);box-shadow:var(--card-shadow)}
-#pm-demo-embed header{padding:1rem 1.25rem;background:var(--color-white);border:1px solid var(--card-border);border-radius:var(--radius-panel);box-shadow:0 12px 38px rgba(51,58,47,0.14)}
+/* hannune.ai theme surfaces (variables defined in ../../styles.css, loaded before this file). */
+#pm-demo-embed{box-sizing:border-box;max-width:1200px;width:calc(100% - 2rem);margin:24px auto;padding:clamp(1.5rem,4vw,3.5rem);background:var(--color-white,#fff);color:var(--color-dark);border:1px solid var(--card-border);border-radius:var(--radius-panel);box-shadow:var(--card-shadow)}
+#pm-demo-embed header{padding:1rem 1.25rem;background:var(--color-white,#fff);border:1px solid var(--card-border);border-radius:var(--radius-panel);box-shadow:0 12px 38px rgba(51,58,47,0.14)}
 #pm-demo-embed header h1{color:var(--color-dark)}
 #pm-demo-embed .controls,#pm-demo-embed .stage,#pm-demo-embed .summary,#pm-demo-embed .about{background:var(--card-tint);border-color:var(--card-border);border-radius:var(--radius-card)}
 #pm-demo-embed .controls label,#pm-demo-embed .player label{font-size:1.05rem;color:var(--color-dark)}
-#pm-demo-embed select{font-size:1.05rem;border-color:var(--card-border);border-radius:var(--radius-input);background:var(--color-white);color:var(--color-dark)}
-#pm-demo-embed button{border-color:var(--color-pop);border-radius:999px;background:var(--color-pop);color:var(--color-white)}
+#pm-demo-embed select{font-size:1.05rem;border-color:var(--card-border);border-radius:var(--radius-input);background:var(--color-white,#fff);color:var(--color-dark)}
+#pm-demo-embed button{border-color:var(--color-pop);border-radius:999px;background:var(--color-pop);color:var(--color-white,#fff)}
 #pm-demo-embed button:hover{border-color:var(--color-pop-hover);background:var(--color-pop-hover)}
 #pm-demo-embed .notice{background:var(--card-tint);border-color:var(--color-pop);border-radius:var(--radius-card)}
 #pm-demo-embed .blk.bad,#pm-demo-embed .sw.bad{outline-color:var(--color-pop)}

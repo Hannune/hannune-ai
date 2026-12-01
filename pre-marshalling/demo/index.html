@@ -4,18 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pre-marshalling Result Demo</title>
+<link rel="stylesheet" href="../../styles.css">
 <link rel="stylesheet" href="style.css">
+<style>
+  .pm-page { padding-top: 3rem; padding-bottom: 4rem; }
+  .pm-page .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+</style>
 <script defer src="/consent.js" data-ga-id="G-N1RSRJSC5X"></script>
 <script>window.PM_LANG = 'en';</script>
 </head>
 <body>
-<div id="pm-demo-embed">
-<header>
-  <h1 id="t-title"></h1>
-  <button id="lang" type="button">한국어</button>
-</header>
-<main>
-  <div class="controls">
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../../index.html" class="nav-logo">
+      <img src="../../images/logo-hannune09.png" alt="Hannune" class="logo-img">
+    </a>
+  </div>
+</nav>
+
+<main id="main-content" class="pm-page">
+  <div class="container">
+
+    <a href="../index.html" class="report-back-link">&larr; Back to Pre-marshalling</a>
+
+    <div id="pm-demo-embed">
+    <header>
+      <h1 id="t-title"></h1>
+      <button id="lang" type="button">한국어</button>
+    </header>
+    <div class="controls">
     <label><span id="l-problem"></span>
       <select id="problem"></select></label>
     <label><span id="l-case"></span>
@@ -39,8 +57,21 @@
   </div>
   <div class="summary" id="summary"></div>
   <div class="about" id="about"></div>
+    </div>
+
+  </div>
 </main>
-</div>
+
+<footer class="footer">
+  <div class="container">
+    <p>&copy; <span id="footer-year">2026</span> Hannune. All rights reserved. Seoul, Republic of Korea.</p>
+  </div>
+</footer>
+
 <script src="app.js"></script>
+<script>
+  var y = document.getElementById('footer-year');
+  if (y) { y.textContent = String(new Date().getFullYear()); }
+</script>
 </body>
 </html>
