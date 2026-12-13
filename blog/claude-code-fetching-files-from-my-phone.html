@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giving Claude Code a Phone Instead of Just a Screen — Hannune</title>
+    <meta name="description" content="I forked PhoneBox to let Claude Code ask my phone for a file mid-conversation and get it back, with the phone deciding what it hands over. What worked, what broke, and what's still missing.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://hannune.ai/blog/claude-code-fetching-files-from-my-phone.html">
+    <meta property="og:title" content="Giving Claude Code a Phone Instead of Just a Screen">
+    <meta property="og:description" content="I forked PhoneBox to let Claude Code ask my phone for a file mid-conversation and get it back, with the phone deciding what it hands over. What worked, what broke, and what's still missing.">
+    <meta property="og:url" content="https://hannune.ai/blog/claude-code-fetching-files-from-my-phone.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Hannune">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Giving Claude Code a Phone Instead of Just a Screen">
+    <meta name="twitter:description" content="I forked PhoneBox to let Claude Code ask my phone for a file mid-conversation and get it back, with the phone deciding what it hands over.">
+    <meta property="og:image" content="https://hannune.ai/blog/images/phonebox-file-fetch-thumbnail.png">
+    <meta name="twitter:image" content="https://hannune.ai/blog/images/phonebox-file-fetch-thumbnail.png">
+    <link rel="stylesheet" href="../styles.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Giving Claude Code a Phone Instead of Just a Screen",
+      "description": "I forked PhoneBox to let Claude Code ask my phone for a file mid-conversation and get it back, with the phone deciding what it hands over.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "TaeHo Kim",
+        "alternateName": "김태호",
+        "url": "https://hannune.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Hannune",
+        "logo": { "@type": "ImageObject", "url": "https://hannune.ai/logo.png" }
+      },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://hannune.ai/blog/claude-code-fetching-files-from-my-phone.html" },
+      "keywords": ["Claude Code", "PhoneBox", "MCP", "Android", "AI agents", "mobile", "open source"],
+      "about": ["Claude Code", "PhoneBox", "MCP file access"]
+    }
+    </script>
+    <style>
+      .post-body { max-width: 760px; margin: 0 auto; }
+      .post-body h2 { font-size: 1.6rem; margin-top: 2.5rem; margin-bottom: 0.9rem; color: var(--color-dark); }
+      .post-body p { font-size: 1.02rem; line-height: 1.8; color: var(--color-dark); margin-bottom: 1.1rem; }
+      .post-body ul, .post-body ol { margin: 0 0 1.3rem 1.3rem; }
+      .post-body li { font-size: 1.02rem; line-height: 1.75; margin-bottom: 0.6rem; }
+      .post-body .lede { font-size: 1.18rem; line-height: 1.7; color: var(--color-accent); margin-bottom: 1.8rem; }
+      .post-body blockquote { border-left: 3px solid var(--color-dark); margin: 1.5rem 0; padding: 0.4rem 0 0.4rem 1.2rem; font-style: italic; color: var(--color-accent); }
+      .post-hero { display: block; width: 100%; max-width: 900px; margin: 1.5rem auto 0.5rem; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 12px; }
+      .post-inline-img { display: block; max-width: 100%; margin: 1.5rem auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+      .post-inline-img.narrow { width: 360px; }
+    </style>
+  <script defer src="https://www.hannune.tools/t.js"></script>
+<script defer src="/consent.js" data-ga-id="G-N1RSRJSC5X"></script>
+</head>
+<body>
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <img src="../images/logo-hannune09.png" alt="Hannune" class="logo-img">
+            </a>
+        </div>
+    </nav>
+
+    <main class="rd-page">
+        <div class="container">
+
+            <a href="index.html" class="report-back-link">← Back to writing</a>
+
+            <div class="rd-header">
+                <h1 class="rd-title">Giving Claude Code a Phone Instead of Just a Screen</h1>
+                <p class="rd-meta">By TaeHo Kim (Hannune) &nbsp;·&nbsp; Published December 13, 2026</p>
+            </div>
+
+            <img class="post-hero" src="images/phonebox-file-fetch-thumbnail.png" alt="Title card reading Claude Code, pulling a file from my phone, next to the PhoneBox Phone Files permission screen" width="1200" height="630" loading="eager">
+
+            <article class="post-body">
+
+                <p class="lede">I forked <a href="https://github.com/ersinkoc/phonebox" target="_blank" rel="noopener noreferrer">PhoneBox</a>, an open-source Android app and desktop agent by <a href="https://github.com/ersinkoc" target="_blank" rel="noopener noreferrer">ersinkoc</a>, to let Claude Code reach the files on my phone during a conversation, not just send permission prompts to it. The fork is <a href="https://github.com/Hannune/phonebox" target="_blank" rel="noopener noreferrer">Hannune/phonebox</a>. Most of what works today is ersinkoc's: the pairing, the Android widgets, the desktop agent that talks to them. I am adding one thing on top: a way for Claude Code to ask my phone for a file mid-conversation and get it back, with the phone deciding what it is allowed to hand over.</p>
+
+                <h2>Why a phone needed to be part of this</h2>
+                <p>I run a one-person AI company. Claude Code does most of the work: it writes code, runs jobs in the background, checks mail, and keeps records while I handle clients. All of that runs on a server I own, not a phone or laptop I carry. The problem shows up the moment I walk away from the desk. A job pauses waiting for a permission I have to grant by hand. A client mail or a failed job sits unseen for hours. And sometimes the one thing Claude needs, a voice memo from a meeting, a photo of a document, is sitting on my phone, and getting it to the server means stopping to upload it somewhere first.</p>
+                <p>PhoneBox already solved the first of these well: it puts Claude Code's permission prompts on an Android phone, so approving or denying a tool call doesn't require being at the keyboard. That's the part I didn't need to build. What I wanted next was for the phone to be a source Claude Code could pull from directly, during the conversation, without a manual upload step in between.</p>
+
+                <h2>How the file fetch works</h2>
+                <p>The design reuses a structure PhoneBox already had for a different feature: a persistent connection between the phone and the desktop agent that survives the screen turning off. I extended it with a new request type for files instead of building a second channel.</p>
+                <p>On the Claude Code side, the agent registers as an MCP server over stdio (<code>claude mcp add --transport stdio</code>), exposing three tools: list the files in a folder, fetch one, and list the most recently changed files in the folders the phone owner has picked. When Claude calls one of these, the agent relays the request to the phone, waits for the answer, and returns it.</p>
+
+                <img class="post-inline-img" src="images/phonebox-claude-code-terminal.png" alt="Terminal screenshot of an actual Claude Code session calling the phonebox MCP tools phone_recent_files and phone_get_file and returning the fetched file's contents" width="1200" height="640" loading="lazy">
+
+                <p>The permission model sits on the phone, not the server. In the PhoneBox app, you pick a folder through Android's own folder picker, and the app gets standing access to only that folder, nothing else. Files inside a folder picked this way come back without any extra step. There is also a second switch in the app, off by default, that allows fetching files outside the picked folders; turning it on asks Android for the all-files permission, and even with that permission granted, each individual outside-folder request still needs an approve or deny tap, the same prompt used for any other Claude Code permission request. Nothing leaves the phone on its own.</p>
+
+                <img class="post-inline-img" src="images/phonebox-phone-files-screen.png" alt="PhoneBox app Phone Files screen showing Allow the computer to request files checked, and Also allow files outside the selected folders, with my permission each time unchecked" width="1440" height="800" loading="lazy">
+
+                <h2>What went wrong building this</h2>
+                <p>None of this landed clean on the first try, and most of the real friction was ordinary, not exotic.</p>
+                <p>Installing the signed debug APK on an actual phone was blocked by Google Play Protect the first time: it flagged the app for requesting sensitive permissions and refused to install it outright, a default reaction to apps installed outside the Play Store that ask for sensitive access. Getting past that screen on the phone was the first step before anything else could be tested.</p>
+
+                <img class="post-inline-img narrow" src="images/phonebox-allfiles-permission.png" alt="Android system All files access permission screen for the PhoneBox app, with the Allow access to manage all files toggle switched off" width="1440" height="2240" loading="lazy">
+
+                <p>Once the app was in, the first "it's not working" wasn't the file feature at all: the desktop side simply wasn't running yet. I'd built the Android app and the fetch logic, but the agent that the phone talks to wasn't started on my own server, so there was nothing on the other end for the phone to connect to. No pairing, no file access, nothing, until I brought the agent up and pointed it at the right address.</p>
+                <p>After that, the file screen itself had problems a real phone turns up that an emulator doesn't. The folder list and the "Add folder" control rendered as plain, unstyled text, crammed into one line with no spacing and the screen's own title cut off at the top, because the new widget's markup had no matching style rules at all, something that only showed once a signed build sat on a real screen size. Worse, every one of those controls looked exactly like a plain label: there was no way to tell by looking at the screen which words were tappable and which weren't, until I'd tapped each one. And a signed build that was already a step behind, 0.11.1 instead of the fixed 0.11.2, got installed once by mistake, so one of the same clipping symptoms came back for a different reason: not a regression, just the wrong file.</p>
+                <p>None of these were deep technical problems. They were the kind of thing you only find by actually installing the thing on a real phone and trying to use it, which is also why I'm building this in the open instead of writing the design doc and calling it done. One rule came directly out of this: anything on screen that you can tap has to look tappable, not just read like normal text.</p>
+                <p>One more thing turned out to be nothing at all: several of PhoneBox's built-in pages, like system stats, AI coding sessions, GitHub and processes, showed up blank on my setup. That's not a bug, it's those features simply not being wired up on this particular server yet, so the phone has nothing to show.</p>
+
+                <h2>What's still missing</h2>
+                <p>Voice conversation with Claude Code from the phone, and push notifications for mail and job events, are both planned but not built yet. The fetch feature itself still has rough edges to work through as I keep using it daily. This is a debug build I'm testing on my own phone, not a release.</p>
+                <p>If you want to see where it's headed, the fork is linked above. The original PhoneBox, with the other 90% of what makes this work, is at <a href="https://github.com/ersinkoc/phonebox" target="_blank" rel="noopener noreferrer">ersinkoc/phonebox</a>. It's MIT licensed, same as the original.</p>
+                <p>If you want to try the debug build, the release is at <a href="https://github.com/Hannune/phonebox/releases/tag/v0.11.3" target="_blank" rel="noopener noreferrer">v0.11.3</a>, and the APK itself is at <a href="https://github.com/Hannune/phonebox/releases/download/v0.11.3/PhoneBox-hannune-0.11.3-debug.apk" target="_blank" rel="noopener noreferrer">PhoneBox-hannune-0.11.3-debug.apk</a>.</p>
+
+            </article>
+
+            <div class="rd-cta">
+                <h2>Building production AI systems and want one accountable owner?</h2>
+                <a href="../index.html#contact" class="btn btn-primary">Get in touch →</a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="footer-year">2026</span> Hannune. All rights reserved. Seoul, Republic of Korea.</p>
+        </div>
+    </footer>
+
+    <script>
+      var fy = document.getElementById('footer-year');
+      if (fy) fy.textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
