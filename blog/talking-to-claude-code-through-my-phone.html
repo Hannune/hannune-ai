@@ -54,6 +54,8 @@
       .post-hero { display: block; width: 100%; max-width: 900px; margin: 1.5rem auto 0.5rem; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 12px; }
       .post-inline-img { display: block; max-width: 100%; margin: 1.5rem auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
       .post-inline-img.narrow { width: 360px; }
+      .phonebox-voice-img { aspect-ratio: 3040 / 1440; height: auto; }
+      .phonebox-hero-img { height: auto; object-fit: contain; }
     </style>
   <script defer src="https://www.hannune.tools/t.js"></script>
 <script defer src="/consent.js" data-ga-id="G-N1RSRJSC5X"></script>
@@ -80,7 +82,7 @@
                 <p class="rd-meta">By TaeHo Kim (Hannune) &nbsp;·&nbsp; Published December 15, 2026</p>
             </div>
 
-            <img class="post-hero" src="images/phonebox-voice-chat-thumbnail.png" alt="Title card reading Claude Code, listening through my phone, PhoneBox fork · voice relay, with the phone's Voice chat screen showing an AI reply bubble and a DONE status" width="1200" height="630" loading="eager">
+            <img class="post-hero phonebox-hero-img" src="images/phonebox-voice-chat-thumbnail.png" alt="Title card reading Claude Code, listening through my phone, PhoneBox fork · voice relay, with the phone's Voice chat screen showing an AI reply bubble and a DONE status" width="1200" height="630" loading="eager">
 
             <article class="post-body">
 
@@ -94,22 +96,22 @@
                 <h2>The line that gets spoken</h2>
                 <p>A real Claude Code answer can run long, with file paths and code and whatever else the task dragged up, none of which belongs read aloud. So the prompt behind the worker call ends with an instruction: close your answer with a line starting <code>SPOKEN:</code>, one or two plain sentences, nothing technical. The relay grabs that line, the last one if the reply has more than one, and that's what reaches the phone's text-to-speech. Everything above it sits in a log I can read later but never hear. When a reply skips the line, which hasn't happened yet in my own testing, the relay would just fall back to the first sentence or two instead.</p>
 
-                <img class="post-inline-img" src="images/phonebox-voice-ack-and-result.png" alt="PhoneBox voice chat screen showing an acknowledgement bubble reading Working on it, followed by an AI reply bubble below it, with a DONE status" width="3040" height="1440" loading="lazy">
+                <img class="post-inline-img phonebox-voice-img" src="images/phonebox-voice-ack-and-result.png" alt="PhoneBox voice chat screen showing an acknowledgement bubble reading Working on it, followed by an AI reply bubble below it, with a DONE status" width="3040" height="1440" loading="lazy">
 
-                <p>Before any of that happens, the relay already said something. The instant it gets my request, before Claude has looked at anything, it answers with a fixed line like "Working on it." so the phone isn't just sitting there quiet while the real work runs in the background. What actually happened gets pushed to the phone once it's done, as a separate message.</p>
+                <p>Before any of that happens, the relay already said something. Within roughly one and a half to two and a half seconds of receiving my request, before Claude has looked at anything, it sends back one of a small set of fixed lines like "Working on it." so the phone isn't just sitting there quiet while the real work runs in the background. What actually happened gets pushed to the phone once it's done, as a separate message.</p>
 
-                <p>A follow-up question doesn't restart this from the top. If a worker call finishes successfully, its session id gets written down, and the next request can pick that same session back up instead of asking the first call to guess the workspace all over again. That resume only happens for ids already on the recorded list, so a mistyped or stale one is ignored rather than dragging the conversation somewhere it doesn't belong.</p>
+                <p>A follow-up question doesn't restart this from the top. The first call still runs, but if the previous session's id is on the recorded list, it decides to continue that session rather than pick a workspace from scratch. The second call then resumes where that session left off. An id that isn't on the recorded list is ignored, so a mistyped or stale one doesn't drag the conversation somewhere it doesn't belong.</p>
 
                 <h2>8.5 seconds, then 9.2</h2>
-                <p>Two runs, both timed, both on Claude Code 2.1.347. One request appended a line to a notes file: 8.5 seconds between asking and the phone showing a result. A follow-up on that same session, another one-line edit, came in at 9.2. Small tasks on purpose. Anything bigger would have hidden the round-trip delay I was actually trying to see under its own runtime.</p>
+                <p>Two runs, both timed, both on Claude Code 2.1.347. One request appended a line to a notes file: the phone's screen showed 8.5 seconds for that one-line edit. A follow-up on that same session, another one-line edit, showed 9.2. Small tasks on purpose. Anything bigger would have hidden the round-trip delay I was actually trying to see under its own runtime.</p>
 
-                <img class="post-inline-img" src="images/phonebox-voice-result.png" alt="PhoneBox voice chat screen showing an AI reply bubble with a DONE status and a Total 8.5s timing line at the bottom" width="3040" height="1440" loading="lazy">
+                <img class="post-inline-img phonebox-voice-img" src="images/phonebox-voice-result.png" alt="PhoneBox voice chat screen showing an AI reply bubble with a DONE status and a Total 8.5s timing line at the bottom" width="3040" height="1440" loading="lazy">
 
-                <p>It took a few wrong turns to get those two numbers. My first attempt ran against an agent build that, it turned out, wasn't the public release APK, so that result got thrown out. Rebuilding kept biting me too: the build container mints a new debug signing key on every rebuild, and Android won't install an APK with a different key over the one already on the phone, so each time I had to uninstall before reinstalling. Following the fork's own README from scratch also turned up a wrong line and a step it never mentioned; both got fixed once I'd run into them myself.</p>
+                <p>It took a few wrong turns to get those two numbers. My first attempt used a desktop agent built from an older snapshot rather than the public source in the repo; the phone app and relay were the public builds, but the mismatch was enough to throw out the result, so I rebuilt everything from the public source and ran the test again. Signing was its own problem: the build container had no saved debug key, so every build generated a new one, and Android refused to install a build signed with a different key over one already on the phone. The fix was to sign every build with the key from the earlier public 0.11.3 release; once I did that, installing 0.13.5 over 0.11.3 on the emulator went through cleanly and the pairing survived. Following the fork's own README from scratch also turned up two problems: it told readers to enable a setting that only applies to a local model, and it never mentioned that the Voice chat widget has to be added to a page before any of this works. Both are fixed now.</p>
 
-                <img class="post-inline-img" src="images/phonebox-voice-empty.png" alt="PhoneBox voice chat screen in its empty starting state, with the buttons Have Claude handle it, Hold to talk, and Clear chat" width="3040" height="1440" loading="lazy">
+                <img class="post-inline-img phonebox-voice-img" src="images/phonebox-voice-empty.png" alt="PhoneBox voice chat screen in its empty starting state, with the buttons Have Claude handle it, Hold to talk, and Clear chat" width="3040" height="1440" loading="lazy">
 
-                <p>None of this touched a real microphone yet. Every test above was typed into an emulator. Whether the phone's speech-to-text catches what I actually say, or whether its text-to-speech is pleasant to listen to, is still unknown to me. This is a debug build, not something I'd hand anyone else.</p>
+                <p>None of this touched a real microphone. For this public build every test was typed into an emulator; the microphone and spoken playback were not tested. The APK is published as a debug pre-release, intended for people who are comfortable building the desktop side themselves.</p>
 
                 <p>The fork is <a href="https://github.com/Hannune/phonebox" target="_blank" rel="noopener noreferrer">Hannune/phonebox</a>, building on <a href="https://github.com/ersinkoc/phonebox" target="_blank" rel="noopener noreferrer">ersinkoc/phonebox</a>, MIT licensed like the original.</p>
 
