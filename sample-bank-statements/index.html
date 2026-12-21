@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Statement to Transaction Table Automation — Hannune</title>
+<meta name="description" content="Turn a client's bank statement PDF into a clean transaction table: date, description, debit, credit, running balance, with unreliable rows flagged for review.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://hannune.ai/sample-bank-statements/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta property="og:title" content="Bank Statement to Transaction Table Automation — Hannune">
+<meta property="og:description" content="Turn a client's bank statement PDF into a clean transaction table, with unreliable rows flagged for review.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hannune.ai/sample-bank-statements/">
+<meta property="og:site_name" content="Hannune">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://hannune.ai/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bank Statement to Transaction Table Automation — Hannune">
+<meta name="twitter:description" content="Turn a client's bank statement PDF into a clean transaction table, with unreliable rows flagged for review.">
+<meta name="twitter:image" content="https://hannune.ai/logo.png">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .pm-page { padding-top: 3rem; padding-bottom: 4rem; }
+  .pm-page .container { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+  .pm-hero { max-width: 880px; margin: 0 auto 2.5rem; text-align: center; }
+  .pm-hero h1 { font-size: 2rem; line-height: 1.35; margin-bottom: 1.1rem; color: var(--color-dark); }
+  .pm-hero p.lede { font-size: 1.05rem; line-height: 1.75; color: var(--color-accent); margin-bottom: 0.4rem; }
+  .pm-section { max-width: 980px; margin: 0 auto 3rem; }
+  .pm-section h2 { font-size: 1.4rem; margin-bottom: 1rem; color: var(--color-dark); }
+  .pm-section p { font-size: 1rem; line-height: 1.7; color: var(--color-dark); margin-bottom: 1rem; }
+  .pm-section ol { margin: 0 0 1.2rem 1.3rem; }
+  .pm-section ol li { font-size: 1rem; line-height: 1.7; margin-bottom: 0.65rem; }
+  .pm-sample-tag { color: #b00020; font-weight: bold; }
+  .pm-before-after { display: flex; gap: 1.4rem; flex-wrap: wrap; align-items: flex-start; justify-content: center; margin: 1rem 0; }
+  .pm-before-after figure { flex: 0 0 auto; margin: 0; max-width: 100%; }
+  .pm-before-after .pm-img-box { height: 320px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(51,58,47,0.15); background: #fff; border-radius: 8px; }
+  .pm-before-after .pm-img-box img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+  .pm-before-after figcaption { max-width: 460px; font-size: 0.9rem; color: var(--color-accent); text-align: center; margin-top: 0.5rem; }
+  .pm-price { background: rgba(51,58,47,0.04); border-radius: 10px; padding: 1.3rem 1.5rem; margin-top: 1rem; }
+  .pm-price .amount { font-size: 1.6rem; font-weight: 700; color: var(--color-dark); margin-bottom: 0.4rem; }
+  .pm-callout { background: var(--color-dark); color: #fff; border-radius: 10px; padding: 1.5rem; margin-top: 1rem; }
+  .pm-callout a { color: #9cf; }
+</style>
+</head>
+<body>
+<div class="cursor-dot"></div>
+<div class="cursor-outline"></div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../images/logo-hannune09.png" alt="Hannune" class="logo-img">
+    </a>
+  </div>
+</nav>
+
+<main id="main-content" class="pm-page">
+  <div class="container">
+
+    <a href="../index.html" class="report-back-link">← Back to hannune.ai</a>
+
+    <section class="pm-hero">
+      <h1>Turn a Client's Bank Statement PDF into a Clean Transaction Table</h1>
+      <p class="lede">If you're re-keying a client's bank statement PDF into your working papers line by line, I run that PDF through an extraction pipeline and hand you back a CSV or Excel table: date, description, debit, credit, and running balance for every transaction, with any row the pipeline can't read reliably flagged for your review instead of silently guessed.</p>
+    </section>
+
+    <section class="pm-section">
+      <h2>Before / After (sample run, fictitious data)</h2>
+      <p class="pm-sample-tag">SAMPLE — all names, account numbers, and transactions below are invented for demonstration.</p>
+      <div class="pm-before-after">
+        <figure>
+          <div class="pm-img-box"><img src="images/before-statement-page1.png" alt="Sample fictitious bank statement PDF, page 1"></div>
+          <figcaption>Before: a bank statement PDF (33 transactions, fictitious bank and account)</figcaption>
+        </figure>
+        <figure>
+          <div class="pm-img-box"><img src="images/after-table-preview.png" alt="Transaction table produced by the tool"></div>
+          <figcaption>After: transaction table preview (Date, Description, Debit, Credit, Balance, Flag — "Flag" shown here is the tool's "Needs review" column, renamed to save space). First 10 of 33 rows shown; the full CSV/XLSX output has all 33 rows plus a Reason column explaining each flag.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="pm-section">
+      <h2>How it works</h2>
+      <ol>
+        <li>Tell me which bank and statement layout you're working with, and the columns you want in the output. A statement with names, account numbers, and amounts blacked out, or a blank template from the bank's own site, works fine for this — please don't email real client statements.</li>
+        <li>I run the extraction pipeline against your statements; rows the pipeline can't read reliably are flagged for your review instead of silently passed through as a wrong number.</li>
+        <li>You get back a CSV or Excel table with every transaction, ready to paste into your working papers.</li>
+      </ol>
+    </section>
+
+    <section class="pm-section">
+      <h2>Pricing</h2>
+      <div class="pm-price">
+        <p class="amount">Starting at $450</p>
+        <p>Basic: one bank's statement format, up to 50 documents, CSV output, 5-day delivery. Higher tiers cover statements from multiple banks or clients and larger volumes. Full tier breakdown on request.</p>
+      </div>
+      <p>Invoices and receipts, or a direct bookkeeping-software import format, are a different job I haven't run yet — tell me about it and I'll tell you honestly whether it fits.</p>
+    </section>
+
+    <section class="pm-section">
+      <div class="pm-callout">
+        <p>Tell me which bank and statement layout you're working with and I'll tell you honestly whether this fits your workflow. Please don't email real client documents — a redacted sample or a blank bank template is enough to start.</p>
+        <p>Contact: <a href="mailto:contact@hannune.ai">contact@hannune.ai</a></p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>&copy; <span id="footer-year">2026</span> Hannune. All rights reserved. Seoul, Republic of Korea.</p>
+  </div>
+</footer>
+
+<script>
+  var fy = document.getElementById('footer-year');
+  if (fy) fy.textContent = String(new Date().getFullYear());
+</script>
+</body>
+</html>
