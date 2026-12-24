@@ -1427,7 +1427,7 @@
     if (navbar) navbar.style.boxShadow = window.scrollY > 50 ? '0 4px 20px rgba(0,0,0,0.15)' : '0 2px 10px rgba(0,0,0,0.1)';
   });
 
-  // ── Contact form (Formspree) ─────────────────
+  // ── Contact form ──────────────────────────────
   const contactForm = document.getElementById('contact-form');
   const formStatus  = document.getElementById('form-status');
   if (contactForm) {
@@ -1435,10 +1435,17 @@
       e.preventDefault();
       formStatus.style.display = 'none';
       try {
-        const res = await fetch('https://formspree.io/f/xzdbnayo', {
+        const formData = new FormData(contactForm);
+        const res = await fetch('https://www.hannune.tools/inquiry', {
           method: 'POST',
-          body: new FormData(contactForm),
-          headers: { 'Accept': 'application/json' }
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: formData.get('name') || '',
+            email: formData.get('email') || '',
+            message: formData.get('message') || '',
+            company: '',
+            source: 'hannune.ai contact form'
+          })
         });
         if (res.ok) {
           formStatus.className = 'form-status success';
